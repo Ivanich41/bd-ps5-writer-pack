@@ -1,4 +1,4 @@
-# Создание Blue-ray с фильмами для PlayStation 5
+# Создание Blu-ray с фильмами для PlayStation 5
 Пример работы цепочки на выходе
 ![example](./example.png)
 

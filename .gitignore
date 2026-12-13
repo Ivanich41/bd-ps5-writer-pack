@@ -1,0 +1,36 @@
+# Source movies
+/Movies/*
+!/Movies/.gitkeep
+
+# Prepared video, audio and subtitles
+/Prepared/*
+!/Prepared/.gitkeep
+
+# Blu-ray ISO images
+/Output/*
+!/Output/.gitkeep
+
+# Media files
+*.mkv
+*.mp4
+*.m2ts
+*.264
+*.h264
+*.wav
+*.w64
+*.ac3
+*.dts
+*.iso
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# IDE
+.vscode/
+.idea/

@@ -1,4 +1,4 @@
-# Создание Blu-ray для PlayStation 5
+# Создание Blue-ray с фильмами для PlayStation 5
 Пример работы цепочки на выходе
 ![example](./example.png)
 
@@ -201,6 +201,7 @@ VideoBitrate не гарантирует точный размер файла.
 
 ## 8. Результат работы скрипта
 
+```text
 Prepared\
 └── Movie\
     ├── video.264
@@ -210,6 +211,7 @@ Prepared\
     ├── sub_02_rus.srt
     ├── sub_03_eng.srt
     └── metadata.json
+```
 
 Количество файлов зависит от исходного MKV
 и выбранных параметров запуска.

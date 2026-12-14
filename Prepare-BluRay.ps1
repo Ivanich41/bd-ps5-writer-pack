@@ -1,6 +1,6 @@
 # ============================================================
 # Prepare-BluRay v2.0
-# MKV -> H264 + LPCM + SRT/SUP
+# MKV / AVI / MP4 -> H264 + LPCM + SRT/SUP
 # OpenBDAuth / tsMuxeR / PlayStation 5
 # ============================================================
 
@@ -207,13 +207,14 @@ function Get-Language {
 # FIND MOVIES
 # ============================================================
 
-$movies = @(Get-ChildItem `
-    -LiteralPath $Source `
-    -Filter "*.mkv" `
-    -File)
+$movieExtensions = @(".mkv", ".avi", ".mp4")
+$movies = @(
+    Get-ChildItem -LiteralPath $Source -File |
+        Where-Object { $_.Extension -in $movieExtensions }
+)
 
 if ($movies.Count -eq 0) {
-    Write-Warning "No MKV files found."
+    Write-Warning "No MKV, AVI, or MP4 files found."
     return
 }
 
@@ -249,7 +250,11 @@ foreach ($movie in $movies) {
 
     try {
 
-        $folder = Join-Path $Output $movie.BaseName
+        $folderName = $movie.Name
+        if ($movie.Extension -eq ".mkv") {
+            $folderName = $movie.BaseName
+        }
+        $folder = Join-Path $Output $folderName
 
         New-Item -ItemType Directory -Force -Path $folder |
             Out-Null

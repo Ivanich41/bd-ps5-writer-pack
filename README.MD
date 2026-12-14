@@ -42,8 +42,8 @@
 ## 3. Краткий рабочий процесс
 
 ```text
-MKV / AVI / MP4 -> Prepare-BluRay.ps1 (Windows)
-MKV             -> Prepare-BluRay.sh (macOS)
+MKV / AVI / MP4
+  -> Prepare-BluRay.ps1 (Windows) или Prepare-BluRay.sh (macOS)
   -> H.264 + LPCM + SRT/SUP
   -> OpenBDAuth
   -> ISO UDF 2.50
@@ -215,7 +215,7 @@ Prepared\
 
 Количество файлов зависит от потоков в исходном видео и параметров запуска.
 
-Для AVI и MP4 Windows-скрипт сохраняет расширение в имени папки, например `Prepared\Movie.avi` и `Prepared\Movie.mp4`. Для `Movie.mkv` папка называется `Prepared\Movie`.
+Для AVI и MP4 скрипты сохраняют расширение в имени папки, например `Prepared\Movie.avi` и `Prepared\Movie.mp4`. Для `Movie.mkv` папка называется `Prepared\Movie`.
 
 Форматы субтитров:
 
@@ -430,7 +430,7 @@ ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,heigh
 
 ### Подготовить потоки
 
-1. Откройте «Терминал» в корне клонированного репозитория и положите исходные MKV в `Movies`.
+1. Откройте «Терминал» в корне клонированного репозитория и положите файлы MKV, AVI или MP4 в `Movies`.
 2. Если установлен Homebrew, выполните `brew install ffmpeg jq`. Пакет FFmpeg включает `ffprobe` и `libx264`. На старых версиях macOS установите совместимые сборки и проверьте, что `ffmpeg`, `ffprobe` и `jq` доступны в `PATH`. [FFmpeg в Homebrew](https://formulae.brew.sh/formula/ffmpeg) · [jq в Homebrew](https://formulae.brew.sh/formula/jq)
 3. Для двух фильмов на BD-25 запустите подготовку с русской дорожкой и максимум двумя каналами.
 
@@ -442,9 +442,9 @@ bash ./Prepare-BluRay.sh --audio-language rus --channels 2
 
 | Ключ Bash-скрипта | По умолчанию | Назначение |
 |---|---|---|
-| `--source DIR` | `Movies` рядом со скриптом | Папка исходных MKV |
+| `--source DIR` | `Movies` рядом со скриптом | Папка исходных видео |
 | `--output DIR` | `Prepared` рядом со скриптом | Папка подготовленных потоков |
-| `--audio-language all\|rus\|eng` | `all` | Язык аудио по метаданным MKV |
+| `--audio-language all\|rus\|eng` | `all` | Язык аудио по метаданным дорожки |
 | `--channels 2\|6` | `2` | Максимум аудиоканалов |
 | `--video-quality CRF` | `19` | Качество при перекодировании через libx264 |
 | `--keep-sei` | выключено | Сохранить SEI при копировании H.264 |

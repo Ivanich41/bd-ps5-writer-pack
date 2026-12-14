@@ -13,7 +13,7 @@ usage() {
 Usage: bash Prepare-BluRay.sh [options]
        bash Prepare-BluRay.sh --clean
 
-  --source DIR           MKV folder (default: Movies next to the script)
+  --source DIR           MKV, AVI, or MP4 folder (default: Movies next to the script)
   --output DIR           Stream output (default: Prepared next to the script)
   --channels 2|6         Maximum audio channels (default: 2)
   --audio-language LANG  all, rus, or eng (default: all)
@@ -273,18 +273,23 @@ completed=0
 failed=0
 total_size=0
 start=$SECONDS
-for movie in "$source"/*.[mM][kK][vV]; do
+for movie in "$source"/*; do
     [[ -f $movie ]] || continue
     name=${movie##*/}
+    case $name in
+        *.[mM][kK][vV]) folder_name=${name%.*} ;;
+        *.[aA][vV][iI]|*.[mM][pP]4) folder_name=$name ;;
+        *) continue ;;
+    esac
     printf '\nProcessing: %s\n' "$name"
-    if size=$(prepare_movie "$movie" "$output/${name%.*}"); then
+    if size=$(prepare_movie "$movie" "$output/$folder_name"); then
         (( completed += 1, total_size += size ))
     else
         (( failed += 1 ))
     fi
 done
 if (( completed + failed == 0 )); then
-    printf 'No MKV files found in %s.\n' "$source"
+    printf 'No MKV, AVI, or MP4 files found in %s.\n' "$source"
     exit 0
 fi
 printf '\nMovies completed: %d\nMovies failed:    %d\nElapsed:          %ds\n' \
